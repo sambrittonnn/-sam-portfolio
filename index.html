@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sam Britton — Digital Marketing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink: #0B0B10;
+    --ink-soft: #17171F;
+    --paper: #F5F5F7;
+    --paper-card: #FFFFFF;
+    --muted: #6B6E76;
+    --muted-light: #A9ABB5;
+    --line: #E4E4EA;
+    --line-dark: rgba(255,255,255,0.12);
+    --accent: #3B5BFF;
+    --accent-soft: #EDF0FF;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter', sans-serif;
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{
+    font-family:'Archivo', sans-serif;
+    margin:0;
+    letter-spacing:-0.01em;
+  }
+  a{color:inherit; text-decoration:none;}
+  .wrap{
+    max-width:1180px;
+    margin:0 auto;
+    padding:0 40px;
+  }
+  .eyebrow{
+    font-size:12.5px;
+    font-weight:700;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--accent);
+  }
+  section{scroll-margin-top:76px;}
+
+  /* NAV */
+  nav.topnav{
+    position:sticky;
+    top:0;
+    z-index:50;
+    background:var(--ink);
+    border-bottom:1px solid var(--line-dark);
+  }
+  nav.topnav .wrap{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    height:76px;
+  }
+  .logo{
+    color:#fff;
+    font-family:'Archivo', sans-serif;
+    font-weight:800;
+    font-size:16px;
+    letter-spacing:0.06em;
+  }
+  .nav-links{
+    display:flex;
+    gap:36px;
+  }
+  .nav-links a{
+    color:var(--muted-light);
+    font-size:14px;
+    font-weight:500;
+    transition:color .15s ease;
+  }
+  .nav-links a:hover, .nav-links a.active{color:#fff;}
+  .cv-btn{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:10px 18px;
+    border:1px solid var(--line-dark);
+    border-radius:4px;
+    color:#fff;
+    font-size:13.5px;
+    font-weight:600;
+    white-space:nowrap;
+  }
+  .cv-btn:hover{border-color:#fff;}
+
+  /* HERO */
+  .hero{
+    background:var(--ink);
+    padding:88px 0 96px;
+  }
+  .hero .wrap{
+    display:grid;
+    grid-template-columns:1fr 420px;
+    gap:64px;
+    align-items:center;
+  }
+  .hero h1{
+    color:#fff;
+    font-size:clamp(40px, 5vw, 56px);
+    font-weight:800;
+    line-height:1.08;
+  }
+  .hero h1 .dot{color:var(--accent);}
+  .hero .eyebrow{margin-top:14px; display:block;}
+  .hero p.desc{
+    margin-top:20px;
+    color:var(--muted-light);
+    font-size:16.5px;
+    max-width:420px;
+    line-height:1.65;
+  }
+  .btn-primary{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    margin-top:32px;
+    background:var(--accent);
+    color:#fff;
+    font-weight:600;
+    font-size:14.5px;
+    padding:14px 24px;
+    border-radius:4px;
+    border:none;
+    cursor:pointer;
+  }
+  .btn-primary:hover{background:#2C46E0;}
+  .btn-primary svg{width:16px; height:16px;}
+
+  /* hero illustration */
+  .desk-illustration{
+    width:100%;
+    aspect-ratio:1/0.85;
+    border-radius:8px;
+    overflow:hidden;
+    position:relative;
+  }
+
+  /* FEATURED PROJECT */
+  .featured{
+    padding:88px 0;
+    background:var(--paper);
+  }
+  .featured-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    gap:24px;
+    flex-wrap:wrap;
+  }
+  .featured-head h2.title{
+    font-size:32px;
+    font-weight:700;
+    margin-top:10px;
+  }
+  .featured-head .role{
+    color:var(--accent);
+    font-weight:600;
+    font-size:15px;
+    margin-top:8px;
+  }
+  .featured-head .when{
+    color:var(--muted);
+    font-size:14px;
+    margin-top:4px;
+    font-style:italic;
+  }
+  .project-count{
+    font-size:13px;
+    color:var(--muted);
+    font-weight:500;
+    padding:10px 16px;
+    border:1px solid var(--line);
+    border-radius:4px;
+  }
+  hr.divider{
+    border:none;
+    border-top:1px solid var(--line);
+    margin:36px 0 44px;
+  }
+
+  .project-body{
+    display:grid;
+    grid-template-columns:220px 1fr 240px;
+    gap:36px;
+  }
+  .info-block{margin-bottom:28px;}
+  .info-block:last-child{margin-bottom:0;}
+  .info-block .label{
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    color:var(--accent);
+    margin-bottom:10px;
+  }
+  .info-block p{
+    font-size:14.5px;
+    color:var(--ink);
+    margin:0;
+  }
+  .info-block ul{
+    margin:0;
+    padding-left:0;
+    list-style:none;
+    display:flex;
+    flex-direction:column;
+    gap:9px;
+  }
+  .info-block ul li{
+    font-size:14px;
+    padding-left:22px;
+    position:relative;
+    line-height:1.5;
+  }
+  .info-block ul li::before{
+    content:'';
+    position:absolute;
+    left:0;
+    top:6px;
+    width:8px;
+    height:8px;
+    border-radius:50%;
+    border:2px solid var(--accent);
+  }
+
+  .examples-label{
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    color:var(--accent);
+    margin-bottom:18px;
+  }
+  .example-cards{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:18px;
+  }
+  .post-card{
+    background:var(--ink);
+    border-radius:6px;
+    aspect-ratio:1/1;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    padding:18px;
+    position:relative;
+    overflow:hidden;
+    color:#fff;
+  }
+  .post-card .tag333{
+    font-family:'Archivo', sans-serif;
+    font-weight:800;
+    font-size:15px;
+    color:var(--accent);
+    z-index:2;
+  }
+  .post-card .headline{
+    font-family:'Archivo', sans-serif;
+    font-weight:800;
+    font-size:20px;
+    line-height:1.05;
+    z-index:2;
+  }
+  .post-card .sub{
+    font-size:11px;
+    color:var(--muted-light);
+    z-index:2;
+    margin-top:6px;
+  }
+  .post-card .chevrons{
+    position:absolute;
+    inset:0;
+    opacity:0.5;
+  }
+  .caption{
+    margin-top:14px;
+  }
+  .caption h4{
+    font-size:14px;
+    font-weight:700;
+    font-family:'Inter', sans-serif;
+    margin-bottom:4px;
+  }
+  .caption p{
+    font-size:13px;
+    color:var(--muted);
+    margin:0;
+    line-height:1.5;
+  }
+
+  .results-card{
+    background:var(--accent-soft);
+    border-radius:6px;
+    padding:26px 22px;
+    height:fit-content;
+  }
+  .results-icon{
+    width:44px;
+    height:44px;
+    border-radius:50%;
+    background:#fff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin-bottom:16px;
+  }
+  .results-icon svg{width:20px; height:20px;}
+  .results-stat{
+    font-family:'Archivo', sans-serif;
+    font-weight:800;
+    font-size:30px;
+    color:var(--ink);
+  }
+  .results-unit{
+    font-size:12.5px;
+    font-weight:700;
+    letter-spacing:0.05em;
+    text-transform:uppercase;
+    color:var(--accent);
+    margin-top:4px;
+  }
+  .results-card p{
+    font-size:13px;
+    color:var(--muted);
+    margin-top:14px;
+    line-height:1.55;
+  }
+
+  /* ABOUT */
+  .about{
+    background:var(--ink);
+    color:#fff;
+    padding:96px 0;
+  }
+  .about .wrap{
+    display:grid;
+    grid-template-columns:280px 1fr 260px;
+    gap:56px;
+    align-items:start;
+  }
+  .about-photo{
+    width:100%;
+    aspect-ratio:3/4;
+    border-radius:8px;
+    overflow:hidden;
+    position:relative;
+    background:linear-gradient(160deg, #1E2030 0%, #0B0B10 100%);
+  }
+  .about-photo .avatar-mark{
+    position:absolute;
+    inset:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family:'Archivo', sans-serif;
+    font-weight:800;
+    font-size:64px;
+    color:rgba(255,255,255,0.14);
+  }
+  .about-photo .grain-line{
+    position:absolute;
+    left:0; right:0; bottom:0;
+    height:2px;
+    background:var(--accent);
+  }
+  .about h2.title{
+    font-size:28px;
+    font-weight:700;
+    line-height:1.25;
+    margin-top:10px;
+  }
+  .about p{
+    color:var(--muted-light);
+    font-size:15px;
+    margin-top:18px;
+    line-height:1.7;
+  }
+  .trait{
+    display:flex;
+    gap:14px;
+    margin-bottom:26px;
+  }
+  .trait:last-child{margin-bottom:0;}
+  .trait .icon{
+    width:40px;
+    height:40px;
+    border-radius:6px;
+    background:var(--ink-soft);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-shrink:0;
+  }
+  .trait .icon svg{width:18px; height:18px; color:var(--accent);}
+  .trait h4{
+    font-size:14.5px;
+    font-weight:700;
+    font-family:'Inter', sans-serif;
+    color:#fff;
+    margin-bottom:4px;
+  }
+  .trait p{
+    font-size:13px;
+    color:var(--muted-light);
+    margin:0;
+    line-height:1.5;
+  }
+
+  /* CONTACT */
+  .contact{
+    background:var(--paper);
+    padding:88px 0;
+  }
+  .contact .wrap{
+    display:grid;
+    grid-template-columns:340px 1fr;
+    gap:64px;
+  }
+  .contact h2.title{
+    font-size:32px;
+    font-weight:700;
+  }
+  .contact .lede{
+    color:var(--muted);
+    font-size:15px;
+    margin-top:14px;
+    line-height:1.6;
+  }
+  .contact-list{
+    margin-top:32px;
+    display:flex;
+    flex-direction:column;
+    gap:16px;
+  }
+  .contact-list a, .contact-list span{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    font-size:14.5px;
+    font-weight:600;
+  }
+  .contact-list .icon-circle{
+    width:34px;
+    height:34px;
+    border-radius:50%;
+    background:var(--accent-soft);
+    color:var(--accent);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-shrink:0;
+  }
+  .contact-list .icon-circle svg{width:15px; height:15px;}
+
+  form.contact-form{
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+  }
+  .form-row{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:14px;
+  }
+  .contact-form input, .contact-form textarea{
+    width:100%;
+    padding:14px 16px;
+    border:1px solid var(--line);
+    border-radius:4px;
+    font-family:'Inter', sans-serif;
+    font-size:14.5px;
+    background:var(--paper-card);
+    color:var(--ink);
+  }
+  .contact-form input:focus, .contact-form textarea:focus{
+    outline:none;
+    border-color:var(--accent);
+  }
+  .contact-form textarea{resize:vertical; min-height:120px;}
+  .contact-form button{
+    align-self:flex-start;
+  }
+  .form-note{
+    font-size:12.5px;
+    color:var(--muted);
+    margin-top:-2px;
+  }
+
+  footer{
+    background:var(--paper);
+    border-top:1px solid var(--line);
+    padding:22px 0;
+    text-align:center;
+    font-size:13px;
+    color:var(--muted);
+  }
+
+  @media (max-width: 940px){
+    .hero .wrap{grid-template-columns:1fr;}
+    .desk-illustration{max-width:420px;}
+    .project-body{grid-template-columns:1fr;}
+    .example-cards{grid-template-columns:repeat(3,1fr);}
+    .about .wrap{grid-template-columns:1fr;}
+    .about-photo{max-width:280px;}
+    .contact .wrap{grid-template-columns:1fr;}
+    .nav-links{display:none;}
+  }
+  @media (max-width: 560px){
+    .example-cards{grid-template-columns:1fr 1fr;}
+    .form-row{grid-template-columns:1fr;}
+  }
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto;} }
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="wrap">
+    <div class="logo">SAM BRITTON</div>
+    <div class="nav-links">
+      <a href="#top" class="active">Home</a>
+      <a href="#project">Projects</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a href="mailto:sambrittonnn@gmail.com" class="cv-btn">Get in touch</a>
+  </div>
+</nav>
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Digital Marketing Student</span>
+      <h1>Hi, I'm<br>Sam Britton<span class="dot">.</span></h1>
+      <p class="desc">Second-year Digital Marketing student with hands-on experience managing social media and creating content for an esports organisation. Interested in growing online communities and building a career in digital marketing.</p>
+      <button class="btn-primary" onclick="document.getElementById('project').scrollIntoView()">
+        View My Work
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+    </div>
+    <div class="desk-illustration">
+      <svg viewBox="0 0 420 357" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
+        <rect width="420" height="357" fill="#111119"/>
+        <rect x="0" y="230" width="420" height="127" fill="#0E0E15"/>
+        <!-- laptop -->
+        <g>
+          <rect x="90" y="120" width="200" height="128" rx="8" fill="#1B1B26" stroke="#2B2B3A" stroke-width="1.5"/>
+          <rect x="102" y="132" width="176" height="104" rx="3" fill="#05050A"/>
+          <rect x="112" y="142" width="70" height="6" rx="3" fill="#3B5BFF" opacity="0.7"/>
+          <rect x="112" y="156" width="140" height="4" rx="2" fill="#2A2A38"/>
+          <rect x="112" y="166" width="120" height="4" rx="2" fill="#2A2A38"/>
+          <rect x="112" y="176" width="150" height="4" rx="2" fill="#2A2A38"/>
+          <path d="M78 248 L302 248 L318 272 L62 272 Z" fill="#22222E" stroke="#2B2B3A" stroke-width="1"/>
+          <rect x="150" y="252" width="80" height="6" rx="3" fill="#0E0E15"/>
+        </g>
+        <!-- notebook -->
+        <g transform="translate(300,190) rotate(-8)">
+          <rect x="0" y="0" width="90" height="70" rx="4" fill="#EDEDF2"/>
+          <rect x="10" y="14" width="60" height="3" fill="#C7C7D1"/>
+          <rect x="10" y="24" width="60" height="3" fill="#C7C7D1"/>
+          <rect x="10" y="34" width="40" height="3" fill="#C7C7D1"/>
+        </g>
+        <!-- pen -->
+        <g transform="translate(320,255) rotate(30)">
+          <rect x="0" y="0" width="90" height="6" rx="3" fill="#3B5BFF"/>
+          <rect x="0" y="0" width="14" height="6" rx="3" fill="#1B1B26"/>
+        </g>
+        <!-- mug -->
+        <g transform="translate(60,150)">
+          <ellipse cx="26" cy="70" rx="26" ry="6" fill="#05050A" opacity="0.4"/>
+          <path d="M4 20 h44 v42 a22 22 0 0 1 -44 0 z" fill="#1B1B26" stroke="#2B2B3A" stroke-width="1.5"/>
+          <path d="M48 30 q18 0 18 16 q0 16 -18 16" fill="none" stroke="#2B2B3A" stroke-width="4"/>
+          <ellipse cx="26" cy="20" rx="22" ry="5" fill="#05050A"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="featured" id="project">
+  <div class="wrap">
+    <div class="featured-head">
+      <div>
+        <span class="eyebrow">Featured Project</span>
+        <h2 class="title">VALORANT Esports Organisation 333</h2>
+        <div class="role">Social Media & Content Creator (Volunteer)</div>
+        <div class="when">May 2026 – July 2026</div>
+      </div>
+      <div class="project-count">01 of 1 projects</div>
+    </div>
+
+    <hr class="divider">
+
+    <div class="project-body">
+      <div>
+        <div class="info-block">
+          <div class="label">Overview</div>
+          <p>A growing VALORANT esports organisation needed a stronger social media presence, consistent content and clearer communication with its community.</p>
+        </div>
+        <div class="info-block">
+          <div class="label">My Role</div>
+          <p>Social Media & Content Creator</p>
+        </div>
+        <div class="info-block">
+          <div class="label">What I Did</div>
+          <ul>
+            <li>Managed the organisation's X (Twitter) account and posting schedule</li>
+            <li>Created roster announcement posts, graphics and video content</li>
+            <li>Collaborated with the team to communicate updates, events and news</li>
+            <li>Helped grow and engage the online community</li>
+          </ul>
+        </div>
+      </div>
+
+      <div>
+        <div class="examples-label">Examples of My Work</div>
+        <div class="example-cards">
+          <div class="post-card">
+            <div class="tag333">333</div>
+            <svg class="chevrons" viewBox="0 0 200 200"><path d="M40 20 L100 90 L40 160" stroke="#3B5BFF" stroke-width="10" fill="none" opacity="0.25"/></svg>
+            <div>
+              <div class="headline">WELCOME TO THE TEAM</div>
+              <div class="sub">Roster announcement</div>
+            </div>
+          </div>
+          <div class="post-card">
+            <div class="tag333">333</div>
+            <svg class="chevrons" viewBox="0 0 200 200"><path d="M160 20 L100 90 L160 160" stroke="#3B5BFF" stroke-width="10" fill="none" opacity="0.25"/></svg>
+            <div>
+              <div class="headline">MATCH DAY<br>333 vs NXT</div>
+              <div class="sub">Tonight / 7:00PM NZST</div>
+            </div>
+          </div>
+          <div class="post-card">
+            <div class="tag333">333</div>
+            <svg class="chevrons" viewBox="0 0 200 200"><path d="M40 20 L100 90 L40 160" stroke="#3B5BFF" stroke-width="10" fill="none" opacity="0.25"/></svg>
+            <div>
+              <div class="headline">VICTORY<br>2–0</div>
+              <div class="sub">Match result</div>
+            </div>
+          </div>
+        </div>
+        <div class="example-cards" style="margin-top:16px;">
+          <div class="caption">
+            <h4>Roster Announcement</h4>
+            <p>Introduced a new player with a clean, engaging post to build excitement.</p>
+          </div>
+          <div class="caption">
+            <h4>Match Day Post</h4>
+            <p>Promoted an upcoming match to drive audience engagement.</p>
+          </div>
+          <div class="caption">
+            <h4>Match Result</h4>
+            <p>Shared results in a visually clear way to keep the community updated.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="results-card">
+        <div class="results-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#3B5BFF" stroke-width="2"><path d="M3 17l5-5 4 4 8-9"/><path d="M14 7h6v6"/></svg>
+        </div>
+        <div class="results-stat">0 → 75</div>
+        <div class="results-unit">Followers</div>
+        <p>Grew the organisation's X (Twitter) account from 0 to 75 followers during the project.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="about-photo">
+      <div class="avatar-mark">SB</div>
+      <div class="grain-line"></div>
+    </div>
+
+    <div>
+      <span class="eyebrow">About Me</span>
+      <h2 class="title">Digital marketing student who enjoys creating content and building communities.</h2>
+      <p>I'm a second-year Digital Marketing student at Massey University. I have hands-on experience managing social media and creating content for an esports organisation, alongside customer service experience at Woolworths.</p>
+      <p>I enjoy planning content, writing for social platforms and finding creative ways to grow an audience. Currently looking for opportunities to build more hands-on marketing experience.</p>
+    </div>
+
+    <div>
+      <div class="trait">
+        <div class="icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        </div>
+        <div>
+          <h4>Content Creator</h4>
+          <p>I plan and create social content, from posts to basic video edits.</p>
+        </div>
+      </div>
+      <div class="trait">
+        <div class="icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+        </div>
+        <div>
+          <h4>Organised Planner</h4>
+          <p>I build content schedules and keep posting consistent.</p>
+        </div>
+      </div>
+      <div class="trait">
+        <div class="icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <div>
+          <h4>Team Player</h4>
+          <p>I communicate well and work smoothly with others toward shared goals.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Contact</span>
+      <h2 class="title">Let's work together.</h2>
+      <p class="lede">I'm open to internships, part-time roles and opportunities to grow my marketing experience.</p>
+      <div class="contact-list">
+        <a href="mailto:sambrittonnn@gmail.com">
+          <span class="icon-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg></span>
+          sambrittonnn@gmail.com
+        </a>
+        <a href="tel:0273692731">
+          <span class="icon-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.36 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+          027 369 2731
+        </a>
+        <span>
+          <span class="icon-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+          Tauranga, New Zealand
+        </span>
+      </div>
+    </div>
+
+    <form class="contact-form" onsubmit="return sendMail(event)">
+      <div class="form-row">
+        <input type="text" placeholder="Name" required id="c-name">
+        <input type="email" placeholder="Email" required id="c-email">
+      </div>
+      <input type="text" placeholder="Subject" id="c-subject">
+      <textarea placeholder="Message" required id="c-message"></textarea>
+      <button type="submit" class="btn-primary">
+        Send Message
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg>
+      </button>
+      <div class="form-note">Opens your email app with this message pre-filled.</div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  &copy; 2026 Sam Britton. All rights reserved.
+</footer>
+
+<script>
+  // Nav scroll spy
+  const navLinks = document.querySelectorAll('.nav-links a');
+  const sectionIds = ['top','project','about','contact'];
+  window.addEventListener('scroll', () => {
+    let current = 'top';
+    sectionIds.forEach(id => {
+      const el = document.getElementById(id);
+      const rect = el.getBoundingClientRect();
+      if(rect.top <= 100) current = id;
+    });
+    navLinks.forEach(link => {
+      link.classList.toggle('active', link.getAttribute('href') === '#' + current);
+    });
+  });
+
+  function sendMail(e){
+    e.preventDefault();
+    const name = document.getElementById('c-name').value;
+    const email = document.getElementById('c-email').value;
+    const subject = document.getElementById('c-subject').value || 'Portfolio contact';
+    const message = document.getElementById('c-message').value;
+    const body = `From: ${name} (${email})%0D%0A%0D%0A${encodeURIComponent(message)}`;
+    window.location.href = `mailto:sambrittonnn@gmail.com?subject=${encodeURIComponent(subject)}&body=${body}`;
+    return false;
+  }
+</script>
+
+</body>
+</html>
